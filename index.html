@@ -191,7 +191,7 @@ footer{background:#24160f;color:#eadbd1;padding:26px max(5vw,16px);font-size:14p
     <div class="tabs" role="group" aria-label="Filter menu" id="tabs"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Demo website: menu items and prices come from TOAST's public listings and reviews and are for preview only.</p>
+  <p class="note">Demo website: menu items come from TOAST's public listings and reviews; prices are sample prices for preview only.</p>
 </div></section>
 
 <section class="tip band"><div class="wrap tgrid">
@@ -237,20 +237,20 @@ const menu=[
  {c:"Benedicts",n:"Eggs Benedict",d:"English muffin, peameal bacon and poached eggs with hollandaise.",p:16.99},
  {c:"Benedicts",n:"Bruschetta Benedict",d:"English muffin, fresh spinach, bruschetta and poached eggs.",p:16.99},
  {c:"Benedicts",n:"California Benedict",d:"English muffin, avocado, bacon, tomato and poached eggs.",p:17.99},
- {c:"Benedicts",n:"Smoked Salmon Benedict",d:"Smoked salmon and poached eggs on an English muffin.",p:null},
- {c:"Skillets",n:"Western Skillet",d:"Two eggs any style, ham, onions and peppers on house potatoes with shredded cheese. Served with toast.",p:null},
- {c:"Skillets",n:"Veggie Skillet",d:"Two eggs any style, sautéed spinach, onions, peppers, tomatoes and mushrooms on house potatoes.",p:null},
+ {c:"Benedicts",n:"Smoked Salmon Benedict",d:"Smoked salmon and poached eggs on an English muffin.",p:18.99},
+ {c:"Skillets",n:"Western Skillet",d:"Two eggs any style, ham, onions and peppers on house potatoes with shredded cheese. Served with toast.",p:16.99},
+ {c:"Skillets",n:"Veggie Skillet",d:"Two eggs any style, sautéed spinach, onions, peppers, tomatoes and mushrooms on house potatoes.",p:16.49},
  {c:"Skillets",n:"Country Skillet",d:"A hearty skillet of eggs and house potatoes, served with toast.",p:16.99},
- {c:"Skillets",n:"Chicken Skillet",d:"Chicken and eggs over house potatoes.",p:null},
- {c:"Sweet",n:"Chicken & Waffles",d:"Crispy fried chicken on a golden waffle.",p:null},
- {c:"Sweet",n:"Pistachio Pancakes",d:"A stack topped with pistachio cream, whipped cream and crushed pistachios.",p:null},
- {c:"Sweet",n:"Red Velvet Pancakes",d:"A stack of red velvet pancakes.",p:null},
- {c:"Sweet",n:"Cinnamon Toast Crunch French Toast",d:"Thick slices coated in the cereal, with vanilla icing, almond granola and whipped cream.",p:null},
- {c:"Classics",n:"Steak & Eggs",d:"Two eggs any style, New York strip steak, house potatoes and toast.",p:null},
- {c:"Classics",n:"House Special",d:"TOAST's signature full breakfast plate.",p:null},
- {c:"Classics",n:"Eggs in Toast",d:"Eggs baked into thick toast, served with tater tots and fresh fruit.",p:null},
- {c:"Classics",n:"Breakfast Poutine",d:"House potatoes loaded breakfast-style.",p:null},
- {c:"Classics",n:"Lox Bagel",d:"Smoked salmon on a toasted bagel.",p:null}
+ {c:"Skillets",n:"Chicken Skillet",d:"Chicken and eggs over house potatoes.",p:17.49},
+ {c:"Sweet",n:"Chicken & Waffles",d:"Crispy fried chicken on a golden waffle.",p:17.99},
+ {c:"Sweet",n:"Pistachio Pancakes",d:"A stack topped with pistachio cream, whipped cream and crushed pistachios.",p:14.99},
+ {c:"Sweet",n:"Red Velvet Pancakes",d:"A stack of red velvet pancakes.",p:13.99},
+ {c:"Sweet",n:"Cinnamon Toast Crunch French Toast",d:"Thick slices coated in the cereal, with vanilla icing, almond granola and whipped cream.",p:14.49},
+ {c:"Classics",n:"Steak & Eggs",d:"Two eggs any style, New York strip steak, house potatoes and toast.",p:22.99},
+ {c:"Classics",n:"House Special",d:"TOAST's signature full breakfast plate.",p:15.99},
+ {c:"Classics",n:"Eggs in Toast",d:"Eggs baked into thick toast, served with tater tots and fresh fruit.",p:13.49},
+ {c:"Classics",n:"Breakfast Poutine",d:"House potatoes loaded breakfast-style.",p:14.99},
+ {c:"Classics",n:"Lox Bagel",d:"Smoked salmon on a toasted bagel.",p:13.99}
 ];
 const cats=["All",...new Set(menu.map(m=>m.c))];
 const grid=document.getElementById("grid"),tabs=document.getElementById("tabs");
