@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOAST Windsor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sunny, busy weekend breakfast spot
+   IDEA a chrome diner toaster: the page opens with toast popping up
+   PICTURE an illustrated toaster with two slices that pop on load and on tap, beside a photo of a real TOAST table
+   COLOUR golden-toast yellow dominant, coffee brown ink, tomato red accent, white plates
+   TYPE Lilita One (chunky diner lettering) + Nunito
+   LAYOUT laptop: name and buttons left, toaster and photo right on a yellow field; phone: name, toaster, buttons */
+:root{color-scheme:light;--gold:#ffc23d;--gold2:#f3a51b;--brown:#3a2418;--red:#e5482f;--bg:#ffffff;--soft:#fff6e2;--mute:#6f5a4e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--brown);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--brown);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One",Impact,sans-serif;font-size:28px;letter-spacing:.04em;color:var(--gold)}
+.logo svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;color:#fff}
+.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:800 16px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.tab:focus-visible,.links a:focus-visible,.toaster:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.b-red{background:var(--red);color:#fff}
+.b-brown{background:var(--brown);color:#fff}
+.b-line{border-color:var(--brown);color:var(--brown)}
+.b-line:hover{background:var(--brown);color:var(--gold)}
+.b-gold{background:var(--gold);color:var(--brown)}
+/* hero */
+.hero{background:var(--gold);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:radial-gradient(circle at 30px -10px,transparent 36px,var(--bg) 37px) 0 0/60px 70px repeat-x;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-bottom:40px}
+.name{font-size:clamp(84px,13vw,170px);line-height:.9;letter-spacing:.02em;color:var(--brown)}
+.name span{display:inline-block;animation:hop .7s cubic-bezier(.3,1.6,.5,1) both}
+.name span:nth-child(2){animation-delay:.07s}.name span:nth-child(3){animation-delay:.14s}.name span:nth-child(4){animation-delay:.21s}.name span:nth-child(5){animation-delay:.28s}
+.sub{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(22px,2.6vw,30px);margin:10px 0 0;color:var(--red);animation:fade .7s .4s both}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:31em;margin:16px 0 24px;animation:fade .7s .5s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fade .7s .6s both}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;animation:fade .7s .7s both}
+.chip{background:rgba(255,255,255,.55);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;white-space:nowrap}
+.chip b{color:var(--red)}
+.scene{position:relative;height:clamp(380px,40vw,520px)}
+.polar{position:absolute;right:0;top:4%;width:62%;background:#fff;padding:10px 10px 34px;border-radius:6px;box-shadow:0 20px 40px rgba(58,36,24,.25);transform:rotate(5deg);animation:drop .9s .15s cubic-bezier(.2,.9,.3,1.15) both}
+.polar img{aspect-ratio:4/3;object-fit:cover;border-radius:3px;width:100%}
+.polar span{position:absolute;bottom:8px;left:12px;font-weight:800;font-size:14px}
+.toaster{position:absolute;left:0;bottom:0;width:72%;cursor:pointer;background:none;border:0;padding:0}
+.toaster svg{width:100%;height:auto;overflow:visible}
+.slice{animation:pop 1.1s 1s cubic-bezier(.3,1.4,.5,1) both}
+.slice.s2{animation-delay:1.15s}
+.toaster.again .slice{animation:pop2 1.1s cubic-bezier(.3,1.4,.5,1) both}
+.toaster.again .slice.s2{animation-delay:.12s}
+.hint{position:absolute;left:4%;bottom:-6px;font-size:13px;font-weight:800;color:var(--brown);opacity:.75}
+/* marquee */
+.marq{background:var(--brown);color:var(--gold);overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;animation:slide 30s linear infinite;padding:14px 0}
+.track span{font-family:"Lilita One",Impact,sans-serif;font-size:clamp(22px,3vw,30px);padding:0 22px}
+.track span:nth-child(even){color:#fff}
+/* favourites */
+.fav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.fcard{background:var(--soft);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s}
+.fcard:hover{transform:translateY(-6px) rotate(-1deg)}
+.fcard svg{width:84px;height:84px}
+.fcard h3{font-size:24px}
+.fcard p{margin:0;color:var(--mute);font-size:15px}
+/* menu */
+.mhead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.mhead p{margin:8px 0 0;color:var(--mute);max-width:38em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--brown);background:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;color:var(--brown)}
+.tab[aria-pressed=true]{background:var(--brown);color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.item{border:2px solid var(--soft);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;animation:rise .4s both;transition:border-color .2s}
+.item:hover{border-color:var(--gold)}
+.item .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item h3{font-size:23px}
+.price{font-family:"Lilita One",Impact,sans-serif;font-size:22px;color:var(--red);white-space:nowrap}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* photos */
+.pics{background:var(--soft)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:28px}
+.pgrid figure{margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.pgrid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pgrid figure:hover img{transform:scale(1.05)}
+.pgrid figcaption{position:absolute;left:12px;bottom:12px;background:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+/* tip */
+.tip{background:var(--red);color:#fff}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:24px;align-items:center}
+.tip p{margin:10px 0 0;font-size:18px;max-width:36em}
+/* reviews */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+blockquote{margin:0;background:var(--gold);border-radius:22px;padding:26px;font-size:21px;font-weight:800;line-height:1.35}
+blockquote:nth-child(2){background:var(--soft)}
+blockquote cite{display:block;margin-top:14px;font-size:14px;font-style:normal;font-weight:600;color:var(--mute)}
+/* visit */
+.visit{background:var(--brown);color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:rgba(255,255,255,.07);border-radius:20px;padding:24px}
+.card h3{font-size:24px;margin-bottom:10px;color:var(--gold)}
+.card p{margin:0 0 6px}
+footer{background:#24160f;color:#eadbd1;padding:26px max(5vw,16px);font-size:14px}
+.fgrid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+/* motion */
+@keyframes hop{0%{transform:translateY(80%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fade{from{transform:translateY(16px);opacity:0}}
+@keyframes drop{from{transform:translateY(-50px) rotate(18deg);opacity:0}}
+@keyframes pop{0%{transform:translateY(70px)}45%{transform:translateY(-62px)}70%{transform:translateY(-38px)}100%{transform:translateY(-46px)}}
+@keyframes pop2{0%{transform:translateY(-46px)}20%{transform:translateY(70px)}60%{transform:translateY(-70px)}100%{transform:translateY(-46px)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+@keyframes up{from{transform:translateY(46px)}}
+@supports (animation-timeline:view()){.sec-in{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.slice{transform:translateY(-46px)}}
+@media (max-width:980px){.fav{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+.hgrid,.pgrid,.tgrid{grid-template-columns:minmax(0,1fr)}
+.scene{height:min(96vw,430px)}
+.links{display:none}
+.nav .b-red{margin-left:auto}
+}
+@media (max-width:480px){.fav{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <a class="logo" href="#top" aria-label="TOAST home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 16c0-7 5-10 12-10s12 3 12 10c0 2-1.5 3-3 3v15H11V19c-1.5 0-3-1-3-3z" fill="#ffc23d" stroke="#fff" stroke-width="2"/><path d="M14 17c0-4 2-6 6-6s6 2 6 6v13H14z" fill="#fff3c9"/></svg>TOAST</a>
+  <div class="links"><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#visit">Visit</a></div>
+  <a class="btn b-red" href="tel:+15199151023">Call ahead</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap hgrid">
+  <div>
+    <h1 class="name" aria-label="TOAST"><span>T</span><span>O</span><span>A</span><span>S</span><span>T</span></h1>
+    <p class="sub">Breakfast &amp; lunch on Erie Street</p>
+    <p class="lede">Benedicts, skillets, chicken and waffles and sweet French toast, served in generous portions. TOAST has been a Windsor breakfast favourite since 2016.</p>
+    <div class="ctas">
+      <a class="btn b-brown" href="#menu">See the menu</a>
+      <a class="btn b-line" href="tel:+15199151023">(519) 915-1023</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>★ 4.6</b> from 1,600+ Google reviews</span>
+      <span class="chip">Vegetarian, vegan &amp; gluten-free options</span>
+    </div>
+  </div>
+  <div class="scene">
+    <figure class="polar"><img src="spread.jpg" alt="A table at TOAST with benedicts, French toast and coffee"><span>Weekend at TOAST</span></figure>
+    <button class="toaster" id="toaster" type="button" aria-label="Pop the toast">
+      <svg viewBox="0 0 360 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#f4f1ee"/><stop offset=".45" stop-color="#c9c3be"/><stop offset=".6" stop-color="#e9e5e1"/><stop offset="1" stop-color="#9f9892"/></linearGradient>
+          <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5a24a"/><stop offset="1" stop-color="#b8701f"/></linearGradient>
+        </defs>
+        <g class="slice"><path d="M92 120c0-30 18-44 46-44s46 14 46 44v70H92z" fill="url(#crust)"/><path d="M104 122c0-20 12-32 34-32s34 12 34 32v66h-68z" fill="#ffe7a8"/><path d="M120 130h36M118 150h40" stroke="#e9c26b" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="slice s2"><path d="M182 120c0-30 18-44 46-44s46 14 46 44v70h-92z" fill="url(#crust)"/><path d="M194 122c0-20 12-32 34-32s34 12 34 32v66h-68z" fill="#ffe7a8"/><path d="M212 138c8-6 24-6 32 0" stroke="#e9c26b" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+        <ellipse cx="180" cy="288" rx="150" ry="10" fill="rgba(58,36,24,.18)"/>
+        <rect x="40" y="130" width="280" height="150" rx="56" fill="url(#chrome)"/>
+        <rect x="88" y="128" width="100" height="16" rx="8" fill="#3a2418"/>
+        <rect x="178" y="128" width="100" height="16" rx="8" fill="#3a2418"/>
+        <rect x="58" y="146" width="16" height="110" rx="8" fill="#fff" opacity=".7"/>
+        <rect x="318" y="180" width="22" height="16" rx="6" fill="#3a2418"/>
+        <circle cx="180" cy="215" r="20" fill="#e5482f"/><circle cx="174" cy="209" r="6" fill="#ff8a72"/>
+        <rect x="60" y="272" width="30" height="14" rx="6" fill="#3a2418"/><rect x="270" y="272" width="30" height="14" rx="6" fill="#3a2418"/>
+      </svg>
+    </button>
+    <span class="hint">Tap the toaster</span>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band"><div class="wrap">
+  <h2 class="sec-in">Regulars come back for</h2>
+  <div class="fav">
+    <article class="fcard sec-in"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="52" rx="34" ry="12" fill="#fff6e2" stroke="#3a2418" stroke-width="3"/><ellipse cx="40" cy="44" rx="24" ry="9" fill="#e5a24a"/><path d="M20 40c4-12 36-12 40 0-6 6-34 6-40 0z" fill="#ffc23d"/><circle cx="40" cy="36" r="6" fill="#fff"/></svg><h3>Benedicts</h3><p>Classic, Bruschetta and California, on an English muffin with poached eggs.</p></article>
+    <article class="fcard sec-in"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="24" width="52" height="40" rx="8" fill="#e5a24a"/><path d="M12 37h52M12 50h52M25 24v40M38 24v40M51 24v40" stroke="#b8701f" stroke-width="3"/><path d="M40 14c14 0 22 8 22 16-8 6-30 6-38 0 0-8 6-16 16-16z" fill="#c4772a"/></svg><h3>Chicken &amp; waffles</h3><p>Crispy fried chicken on a golden waffle. A reviewer favourite.</p></article>
+    <article class="fcard sec-in"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="58" rx="30" ry="9" fill="#c0392b"/><ellipse cx="40" cy="48" rx="30" ry="9" fill="#a8322a"/><ellipse cx="40" cy="38" rx="30" ry="9" fill="#c0392b"/><ellipse cx="40" cy="34" rx="16" ry="5" fill="#fff"/></svg><h3>Red velvet pancakes</h3><p>A sweet stack that people mention again and again in reviews.</p></article>
+    <article class="fcard sec-in"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="38" cy="44" r="26" fill="#3a2418"/><circle cx="38" cy="44" r="21" fill="#5b3a28"/><path d="M60 40h14" stroke="#3a2418" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="40" r="6" fill="#fff"/><circle cx="32" cy="40" r="3" fill="#ffc23d"/><path d="M38 52h12" stroke="#e5482f" stroke-width="4" stroke-linecap="round"/></svg><h3>Skillets</h3><p>Eggs any style over house potatoes, with toast on the side.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="menu" style="padding-top:0"><div class="wrap">
+  <div class="mhead sec-in">
+    <div><h2>The menu</h2><p>Breakfast is served all day, along with lunch favourites like sandwiches, burgers and wraps.</p></div>
+    <div class="tabs" role="group" aria-label="Filter menu" id="tabs"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Demo website: menu items and prices come from TOAST's public listings and reviews and are for preview only.</p>
+</div></section>
+
+<section class="tip band"><div class="wrap tgrid">
+  <div class="sec-in"><h2>Busy weekend? Call ahead.</h2><p>There's often a line out the door on weekends. Locals call ahead to put their name on the list, so your table is ready sooner.</p></div>
+  <a class="btn b-gold sec-in" href="tel:+15199151023">Call (519) 915-1023</a>
+</div></section>
+
+<section class="pics band" id="photos"><div class="wrap">
+  <h2 class="sec-in">Straight from the kitchen</h2>
+  <div class="pgrid">
+    <figure class="sec-in"><img src="spread.jpg" alt="Benedicts with house potatoes, French toast and coffee"><figcaption>Benedicts &amp; French toast</figcaption></figure>
+    <figure class="sec-in"><img src="waffle.jpg" alt="Chicken and waffles close up"><figcaption>Chicken &amp; waffles</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="sec-in">What people say</h2>
+  <div class="qgrid">
+    <blockquote class="sec-in">"Food was incredible!"<cite>Google review</cite></blockquote>
+    <blockquote class="sec-in">"Our favourite breakfast joint."<cite>Local recommendation, Airbnb</cite></blockquote>
+    <blockquote class="sec-in">"California Benny is my favourite!"<cite>Tripadvisor review</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="visit band" id="visit"><div class="wrap">
+  <h2 class="sec-in">Come for breakfast</h2>
+  <div class="vgrid">
+    <div class="card sec-in"><h3>Find us</h3><p>653 Erie St E<br>Windsor, ON N9A 3Y1</p><p>Street parking out front and parking behind the restaurant.</p><p style="margin-top:14px"><a class="btn b-gold" href="https://www.google.com/maps/search/?api=1&query=TOAST+653+Erie+St+E+Windsor+ON">Get directions</a></p></div>
+    <div class="card sec-in"><h3>Hours</h3><p>Tuesday to Sunday: breakfast &amp; lunch</p><p>Monday: closed</p><p style="font-size:13px;opacity:.8;margin-top:10px">Hours shown for preview. Please confirm.</p></div>
+    <div class="card sec-in"><h3>Get in touch</h3><p>Phone: (519) 915-1023<br>Email: toast2634@gmail.com</p><p style="margin-top:14px"><a class="btn b-gold" href="https://www.facebook.com/TOAST2016/">Facebook</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="fgrid"><span>© TOAST Restaurant · 653 Erie St E, Windsor · (519) 915-1023</span><span>Demo website designed by Abdul BenHassan</span></div></footer>
+
+<script>
+{
+const menu=[
+ {c:"Benedicts",n:"Eggs Benedict",d:"English muffin, peameal bacon and poached eggs with hollandaise.",p:16.99},
+ {c:"Benedicts",n:"Bruschetta Benedict",d:"English muffin, fresh spinach, bruschetta and poached eggs.",p:16.99},
+ {c:"Benedicts",n:"California Benedict",d:"English muffin, avocado, bacon, tomato and poached eggs.",p:17.99},
+ {c:"Benedicts",n:"Smoked Salmon Benedict",d:"Smoked salmon and poached eggs on an English muffin.",p:null},
+ {c:"Skillets",n:"Western Skillet",d:"Two eggs any style, ham, onions and peppers on house potatoes with shredded cheese. Served with toast.",p:null},
+ {c:"Skillets",n:"Veggie Skillet",d:"Two eggs any style, sautéed spinach, onions, peppers, tomatoes and mushrooms on house potatoes.",p:null},
+ {c:"Skillets",n:"Country Skillet",d:"A hearty skillet of eggs and house potatoes, served with toast.",p:16.99},
+ {c:"Skillets",n:"Chicken Skillet",d:"Chicken and eggs over house potatoes.",p:null},
+ {c:"Sweet",n:"Chicken & Waffles",d:"Crispy fried chicken on a golden waffle.",p:null},
+ {c:"Sweet",n:"Red Velvet Pancakes",d:"A stack of red velvet pancakes.",p:null},
+ {c:"Sweet",n:"Cinnamon Toast Crunch French Toast",d:"Thick slices coated in the cereal, with vanilla icing, almond granola and whipped cream.",p:null},
+ {c:"Classics",n:"Steak & Eggs",d:"Two eggs any style, New York strip steak, house potatoes and toast.",p:null},
+ {c:"Classics",n:"House Special",d:"TOAST's signature full breakfast plate.",p:null},
+ {c:"Classics",n:"Breakfast Poutine",d:"House potatoes loaded breakfast-style.",p:null},
+ {c:"Classics",n:"Lox Bagel",d:"Smoked salmon on a toasted bagel.",p:null}
+];
+const cats=["All",...new Set(menu.map(m=>m.c))];
+const grid=document.getElementById("grid"),tabs=document.getElementById("tabs");
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const render=cat=>{
+  grid.innerHTML=menu.filter(m=>cat==="All"||m.c===cat).map((m,i)=>`<article class="item" style="animation-delay:${i*0.04}s"><div class="top"><h3>${esc(m.n)}</h3><span class="price">${m.p?"$"+m.p.toFixed(2):"Ask"}</span></div><p>${esc(m.d)}</p></article>`).join("");
+  for(const b of tabs.children)b.setAttribute("aria-pressed",b.dataset.c===cat);
+};
+tabs.innerHTML=cats.map(c=>`<button class="tab" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)render(b.dataset.c)});
+render("All");
+const words=["Eggs Benedict","Chicken & waffles","Skillets","Red velvet pancakes","French toast","Breakfast all day","Since 2016","Erie Street"];
+document.getElementById("track").innerHTML=[...words,...words].map(w=>`<span>${esc(w)} ●</span>`).join("");
+const t=document.getElementById("toaster");
+t.addEventListener("click",()=>{t.classList.remove("again");void t.offsetWidth;t.classList.add("again")});
+}
+</script>
+</body>
+</html>
